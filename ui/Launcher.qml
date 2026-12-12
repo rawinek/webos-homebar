@@ -208,7 +208,8 @@ FocusScope {
     // inputOverflow: "ellipsis" or "scroll" for a name wider than the pill;
     // rowOrder: "favourites" (favourites, then the inputs) or "inputs";
     // favSize: "large", "medium" or "small", the icons of the row's first
-    // group, of All applications and of System;
+    // group, of All applications and of System; levelRow: every tile of the
+    // Home row (favourites, inputs, TV, shortcuts) as tall as favSize says;
     // showHidden: hidden apps shown dimmed; exitTo
     // (overlay only, sent to the helper): "last"
     // or an input app id; clock, nowApp and weather: what the chip at the top
@@ -441,7 +442,7 @@ FocusScope {
         var gaps = Math.max(0, list.length-1)*sourceGap;
         return Math.round((sourcesWidthFor(list, rev) - gaps)*sourceZoom) + gaps;
     }
-    readonly property int actionWidth: homeActions.length > 0 ? homeActions.length*px(64) + Math.max(0, homeActions.length-1)*sourceGap : 0
+    readonly property int actionWidth: homeActions.length > 0 ? homeActions.length*actionSize + Math.max(0, homeActions.length-1)*sourceGap : 0
     readonly property int railGroups: (favSlots > 0 ? 1 : 0) + (sourceCount > 0 ? 1 : 0) + (homeActions.length > 0 ? 1 : 0)
     function pillWidthFor(source, rev) {
         // The hidden twins measure both lines independently of the pill's
@@ -492,14 +493,34 @@ FocusScope {
     // give way when the row runs out of room: the first group shrinks first,
     // down to the second's size, then the favourites down to 48 px, and only
     // then the whole rail (its scale).
+    // The setting "levelRow" (Same height on the Home row): every tile of the
+    // row is as tall as the chosen size, in either order: the favourites, the
+    // pills and TV (a pill keeps its shape, so it gets wider, never taller
+    // than a tile) and the shortcuts. levelHeight is that one height: the
+    // chosen size, or less when the row at that size would not fit, never
+    // below the pills' own height (from there the row gives way as without
+    // the setting). It is worked out from the widths at the pills' own size,
+    // not from the drawn ones, which depend on it.
+    readonly property bool levelRow: settings.levelRow === true
+    readonly property int levelHeight: {
+        var pills = sourcesBaseWidth - Math.max(0, sourceCount-1)*sourceGap;
+        var fixed = Math.max(0, favSlots-1)*gap + Math.max(0, sourceCount-1)*sourceGap
+                  + Math.max(0, homeActions.length-1)*sourceGap + Math.max(0, railGroups-1)*railGroupGap;
+        var per = favSlots + (sourceCount > 0 ? pills/sourceBaseHeight : 0) + homeActions.length;
+        var fit = per > 0 ? Math.floor((width - 2*margin - fixed)/per) : iconWanted;
+        return Math.max(iconLevel, Math.min(iconWanted, fit));
+    }
+    // A shortcut's side: 64 px, or the row's one height.
+    readonly property int actionSize: levelRow ? levelHeight : px(64)
     readonly property int favsAtLevel: favSlots > 0 ? favSlots*(iconLevel + gap) - gap : 0
     readonly property real sourceZoomFit: sourcesBaseWidth - Math.max(0, sourceCount-1)*sourceGap > 0
         ? (railRoom - favsAtLevel - Math.max(0, sourceCount-1)*sourceGap) / (sourcesBaseWidth - Math.max(0, sourceCount-1)*sourceGap) : 1
     readonly property int sourceWanted: Math.round((iconLevel + iconWanted)/2)
-    readonly property real sourceZoom: inputsFirst && sourceCount > 0 ? Math.max(1, Math.min(sourceWanted / sourceBaseHeight, sourceZoomFit)) : 1
+    readonly property real sourceZoom: sourceCount === 0 ? 1 : levelRow ? Math.max(1, levelHeight / sourceBaseHeight)
+        : inputsFirst ? Math.max(1, Math.min(sourceWanted / sourceBaseHeight, sourceZoomFit)) : 1
     // With the inputs first but none on the row the favourites are the
     // first group, so they take the chosen size.
-    readonly property int favouriteMax: inputsFirst && sourceCount > 0 ? iconLevel : iconWanted
+    readonly property int favouriteMax: levelRow ? levelHeight : inputsFirst && sourceCount > 0 ? iconLevel : iconWanted
     readonly property int favouriteTile: favSlots > 0 ? Math.max(px(48), Math.min(favouriteMax, Math.floor((favouriteRoom + gap) / favSlots) - gap)) : favouriteMax
     // A square tile's rounding for its size: 30 at a full 120 px tile, the
     // pills' 18 at 64 px, in proportion between, and below that the same
@@ -520,7 +541,7 @@ FocusScope {
     // the right) their top edge moves down: the name follows by that much and
     // keeps the same distance to the icons.
     readonly property bool showTitle: settings.title !== false || page === "system"
-    readonly property int railContent: Math.max(favSlots > 0 ? favouriteTile : 0, sourceCount > 0 ? Math.round(sourceBaseHeight*sourceZoom) : 0, px(64))
+    readonly property int railContent: Math.max(favSlots > 0 ? favouriteTile : 0, sourceCount > 0 ? Math.round(sourceBaseHeight*sourceZoom) : 0, actionSize)
     // While a tile is edited its arrows stand 40 px above it, where a lowered
     // name and its help line would run into them: the name stays up then,
     // and over a tile taller than 64 px (a grown pill, a small favourite with
@@ -528,7 +549,7 @@ FocusScope {
     readonly property bool railEditing: editIndex >= 0 || editSourceIndex >= 0 || editActionIndex >= 0
     readonly property int editedHeight: editSourceIndex >= 0 && sources[editSourceIndex]
         ? Math.round((sources[editSourceIndex].kind === "tv" ? tvTileSize : sourceBaseHeight)*sourceZoom)
-        : editIndex >= 0 ? (favouriteTile > 90*u ? 0 : favouriteTile) : px(64)
+        : editIndex >= 0 ? (favouriteTile > 90*u ? 0 : favouriteTile) : actionSize
     readonly property int editRaise: Math.max(0, px(28) - Math.round((tile - editedHeight)/2))
     readonly property int favouriteLift: page === "home" ? (railEditing ? -editRaise : Math.round((tile - railContent)/2)) : page === "system" ? Math.round((tile - appIconSize)/2) : 0
     readonly property int heroBaseline: height - (page === "apps" ? px(380) - appDrop : px(238) - favouriteLift) - (showTitle ? (hero.sub ? pt(36) : 0) : px(20))
@@ -700,7 +721,7 @@ FocusScope {
         var weather = s.weather !== false;
         var groups = [
             {title: "grp_about", keys: ["about"]},
-            {title: "grp_look", keys: ["lang", "theme", "shade", "size", "favSize", "motion"]},
+            {title: "grp_look", keys: ["lang", "theme", "shade", "size", "favSize", "levelRow", "motion"]},
             // Live TV is switched with the inputs, so the row stays one list.
             {title: "grp_home", keys: ["rowOrder", "sources", "homeShortcuts"].concat(s.homeCloseApps === true && memory ? ["closeAppsMode"] : [])},
             {title: "grp_inputs", keys: ["inputText"].concat(s.title !== false ? ["inputHeading"] : []).concat(["inputOverflow"])},
@@ -737,7 +758,7 @@ FocusScope {
                      restore: "set_restore", update: "set_update", beta: "set_beta",
                      place: "set_place", units: "set_units", temperature: "set_temperature", about: "set_about", hints: "set_hints",
                      mode: "set_mode", timeout: "set_timeout", restart: "set_restart_homebar",
-                     sources: "set_sources", inputText: "set_input_text", inputHeading: "set_input_heading", inputOverflow: "set_input_overflow", homeShortcuts: "set_home_shortcuts", rowOrder: "set_row_order", favSize: "set_fav_size",
+                     sources: "set_sources", inputText: "set_input_text", inputHeading: "set_input_heading", inputOverflow: "set_input_overflow", homeShortcuts: "set_home_shortcuts", rowOrder: "set_row_order", favSize: "set_fav_size", levelRow: "set_level_row",
                      closeAppsMode: "set_close_apps_mode", button: "set_button",
                      topBar: "set_topbar"};
         var item = {key: key, title: t(names[key]), action: "setting", value: ""};
@@ -829,7 +850,7 @@ FocusScope {
             list = [{id: "24", title: t("val_hours_24")}, {id: "12", title: t("val_hours_12")}];
         } else if (key === "title") {
             list = [{id: true, title: t("val_name_show")}, {id: false, title: t("val_name_hide")}];
-        } else if (key === "motion" || key === "shade" || key === "beta") {
+        } else if (key === "motion" || key === "shade" || key === "beta" || key === "levelRow") {
             list = [{id: true, title: t("val_on")}, {id: false, title: t("val_off")}];
         }
         return list;
@@ -968,6 +989,8 @@ FocusScope {
             rowOrder: s.rowOrder === "inputs" ? "inputs" : "favourites",
             // The icon size; no key keeps the full tiles of before.
             favSize: ["large", "medium", "small"].indexOf(s.favSize) >= 0 ? s.favSize : "large",
+            // Off unless chosen: the row as it was before the setting.
+            levelRow: s.levelRow === true,
             inputIcons: DeviceIcons.assignments(s.inputIcons),
             tvIcon: DeviceIcons.tvIcon(s.tvIcon).id,
             homeCloseApps: s.homeCloseApps === true,
@@ -2794,7 +2817,8 @@ FocusScope {
                 // hinting): a grown pill lends its text a little of the margin,
                 // so a name that fits at the pill's own size still fits.
                 readonly property int textCap: Math.max(shell.px(20), width - zoomed(shell.px(44)) - (shell.inputIconsVisible ? zoomed(shell.px(44)) : 0) + (k > 1 ? Math.round(width*0.06) : 0))
-                height: shell.inputIconOnly ? zoomed(shell.sourceTileWidth) : Math.max(zoomed(shell.px(64)), pillText.height + zoomed(shell.px(20)))
+                height: shell.levelRow && shell.page === "home" ? Math.round(shell.sourceBaseHeight*k)
+                      : shell.inputIconOnly ? zoomed(shell.sourceTileWidth) : Math.max(zoomed(shell.px(64)), pillText.height + zoomed(shell.px(20)))
                 radius: k > 1 ? shell.tileCorner(height, false) : shell.px(18)
                 color: chosen ? shell.theme.focus : shell.chip
                 border.width: chosen ? 0 : 1; border.color: shell.chipEdge
@@ -3052,7 +3076,7 @@ FocusScope {
                     id: shortcutCells
                     model: shell.homeActions
                     Loader {
-                        property int glyphSize: shell.px(64)
+                        property int glyphSize: shell.actionSize
                         sourceComponent: glyphTile
                         // Like the other groups: the chosen tile (and its edit
                         // handles) paints over the tiles after it, not under.
