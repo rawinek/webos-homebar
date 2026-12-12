@@ -142,6 +142,29 @@ with tempfile.TemporaryDirectory() as tmp:
       if few and size=='large' and text=='normal':ok(abs(base*z-sw)<=1 and sw<w,'room to spare: inputs reach halfway, below a large tile %s'%(tag,))
      else:
       ok(z==1 and ft<=w,'favourites first: inputs as they are %s'%(tag,))
+ # One height for the whole row (levelRow): the favourites, the pills, TV and the shortcuts are as tall as each other at
+ # the chosen size, in either order, and all give way together when the row is full. Off by default: the row as before.
+ ok(js('shell.validSettings({}).levelRow')==False and js('shell.validSettings({levelRow:true}).levelRow')==True)
+ ok(js('shell.settingKeys.indexOf("levelRow")')==js('shell.settingKeys.indexOf("favSize")')+1,'right after the tile size, in Look')
+ ok(js('shell.optionsFor("levelRow").map(function(o){return o.id;})')==[True,False])
+ scene(None);ok(js('shell.actionSize')==js('shell.px(64)') and js('shell.sourceZoom')==1,'off: shortcuts 64 px, inputs as they are')
+ for order in [None,'inputs']:
+  for size in ['large','medium','small']:
+   for few in [False,True]:
+    for text in ['normal','larger']:
+     for tv in [False,True]:
+      scene(order,favs=favs if few else [x[0] for x in rp.APPS[:7]],settings={'favSize':size,'size':text,'levelRow':True,'tv':tv})
+      h=js('shell.levelHeight');w=js('shell.iconWanted');lvl=js('shell.iconLevel')
+      used=js('shell.sourcesWidth+shell.favsWidth+shell.actionWidth+(shell.railGroups-1)*shell.railGroupGap');room=js('shell.width-2*shell.margin')
+      hs=sorted(set(hh for _,_,hh in tiles()));tag=(order,size,few,text,tv,h,w,lvl,hs,used,room)
+      ok(lvl<=h<=w and used<=room+1,'level row: between the pills and the size, and it fits %s'%(tag,))
+      ft=js('shell.favouriteTile')
+      # A row too full even at the pills' own height: only then the favourites go below it, as without the setting.
+      ok(js('shell.actionSize')==h and (hs==[h] and ft==h or h==lvl and ft<h and hs==[ft,h]),'level row: every tile the same height %s'%(tag,))
+ for order in [None,'inputs']:
+  scene(order,favs=favs,inputs=rp.inputs(rp.INPUTS_SMALL),settings={'levelRow':True,'tv':True})
+  ok(js('shell.levelHeight')==js('shell.tile') and sorted(set(hh for _,_,hh in tiles()))==[js('shell.tile')],'room to spare: every tile a full large tile (%s)'%order)
+ scene('inputs',settings={'levelRow':True});ok(js('shell.validSettings(shell.backupData().settings).levelRow')==True,'a backup carries it')
  scene(None,settings={'favSize':'small'});js('shell.page="apps"');ok(js('shell.appIconSize')==js('shell.iconLevel') and js('shell.appColumns')>js('Math.floor((shell.width-2*shell.margin+shell.gap)/(shell.tile+shell.gap))'))
  js('shell.page="system"');ok(js('shell.favouriteLift')>0)
  # While editing, the name stays up (the arrows above the row need the room).
