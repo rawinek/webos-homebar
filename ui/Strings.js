@@ -1,9 +1,9 @@
 .pragma library
 // Homebar texts. English is the fallback for a missing language or key.
 // "{n}", "{lang}", "{version}", "{date}", "{name}" and "{unit}" are filled in by format().
-var languages = ["en", "es", "de", "pl", "fr", "it", "pt", "pt_br", "nl", "cs"];
+var languages = ["en", "es", "de", "pl", "fr", "it", "pt", "pt_br", "nl", "cs", "ru"];
 var names = {en: "English", es: "Español", de: "Deutsch", pl: "Polski", fr: "Français", it: "Italiano",
-             pt: "Português (Portugal)", pt_br: "Português (Brasil)", nl: "Nederlands", cs: "Čeština"};
+             pt: "Português (Portugal)", pt_br: "Português (Brasil)", nl: "Nederlands", cs: "Čeština", ru: "Русский"};
 var table = {
     en: {
         inputs_title: "Inputs", off_row_sub: "Not on the Home row", hint_add_row: "add to the Home row", hint_remove_row: "remove from the Home row", device_usb: "USB drive", device_component: "Component",
@@ -776,6 +776,70 @@ var table = {
         set_button: "Tlačítko ovladače", val_button_none: "Žádné", button_unnamed: "Tlačítko", button_press: "Stiskněte tlačítko na ovladači, které má otevírat Homebar.", button_again: "{button}. Stiskněte ho ještě jednou a uloží se.", button_other: "To bylo {other}.", button_reserved: "OK, šipky, ZPĚT, HOME a vypínač potřebuje Homebar a televizor. Vyberte jiné tlačítko.", button_saved: "{button} teď otevírá Homebar.", button_none_seen: "Za 10 sekund k Homebaru nedorazilo žádné stisknutí. Tlačítko, které už používá Magic Mapper, neprojde.", button_current: "{button} otevírá Homebar, nastaveno v {mapper}.", button_change: "Změnit", button_unpin: "Odepnout", button_unpinned: "Tlačítko už neotevírá Homebar.", button_saving: "Ukládání…", button_failed: "Nepovedlo se. Zkuste to znovu.", button_taken: "To tlačítko už má ve vašem mapperu jinou akci. Vyberte jiné tlačítko nebo tu akci nejdřív odstraňte.", button_no_mapper: "Nejdřív nainstalujte Input Hook nebo Magic Mapper z Homebrew Channel: ty předávají tlačítko Homebaru.", button_unsupported: "Magic Mapper to tlačítko nezná. Vyberte jiné.", button_native: "Se systémovým HOME už HOME otevírá Homebar.", button_cancel: "zrušit", button_note: "Funguje to, dokud Input Hook nebo Magic Mapper čte ovladač.", key_green: "ZELENÉ", key_blue: "MODRÉ", button_code_only: "{button}. Homebar umí nastavit tlačítko jen v Input Hook nebo Magic Mapperu; v jiném mapperu dejte tomuto kódu akci, která spouští org.rawin.launcher.", button_inactive: "{mapper} teď neběží: tlačítko začne fungovat, až poběží.",
         hint_options: "možnosti", app_uninstall: "Odinstalovat", app_uninstall_q: "Odinstalovat {app}?", app_uninstall_note: "Aplikace a její data se z televizoru odstraní. Znovu ji můžete nainstalovat z LG Content Store nebo z Homebrew Channel.", app_removing: "Probíhá odinstalace: {app}…", app_removed: "Odinstalováno: {app}.", app_remove_failed: "Nepodařilo se odinstalovat: {app}.",
         grp_bar: "Horní lišta", set_hidden_inputs: "Skryté vstupy", val_none_hidden: "Žádné", set_sources: "Vstupy a TV", set_input_text: "Vzhled vstupů", val_input_label: "Jen popisek", val_input_hdmi: "Jen port", val_input_label_hdmi: "Popisek, pak port", val_input_hdmi_label: "Port, pak popisek", val_input_cec: "Jen CEC", val_input_cec_hdmi: "CEC, pak port", val_input_hdmi_cec: "Port, pak CEC", set_fav_size: "Velikost dlaždic", set_level_row: "Stejná výška na liště", val_fav_size_large: "Velké", val_fav_size_medium: "Střední", val_fav_size_small: "Malé", set_row_order: "Pořadí lišty", val_row_favourites: "Oblíbené, pak vstupy", val_row_inputs: "Vstupy, pak oblíbené", set_input_overflow: "Dlouhé názvy", val_input_ellipsis: "Tři tečky", val_input_scroll: "Posouvání", preview: "Náhled", set_home_shortcuts: "Zkratky", set_topbar: "Prvky", hint_edit_inputs: "upravit vstupy", edit_inputs_sub: "← → přesunout   ▼ odebrat vstup", removed_input: "Vstup skryt — zapněte jej v nastavení launcheru", grp_shortcuts: "Zkratky", set_close_apps: "Uvolnění paměti", set_home_apps: "Zkratka Aplikace", close_apps_title: "Uvolnění paměti", set_close_apps_mode: "Uvolnění paměti", val_close_apps: "Zavřít aplikace na pozadí", val_close_memory: "Otevřít optimalizátor paměti LG", close_apps_done: "Aplikace na pozadí zavřeny", close_apps_none: "Žádné aplikace na pozadí", close_apps_failed: "Aplikace se nepodařilo zavřít", hint_close: "zavřít", edit_shortcuts_sub: "← → přesunout zkratku", edit_shortcuts_remove_sub: "← → přesunout   ▼ odebrat zkratku", hint_edit_shortcuts: "upravit zkratky", hint_move: "přesunout", hint_remove: "odebrat", removed_shortcut: "Zkratka skryta — zapněte ji v nastavení launcheru", grp_inputs: "Vstupy", grp_remote: "Ovladač", grp_support: "Pokročilé", set_restart_homebar: "Restartovat Homebar", restart_sub: "Restartovat proces Homebar", hint_restart: "restartovat", err_restart: "Homebar se nepodařilo restartovat."
+    },
+    ru: {
+        hint_or: "или",
+        confirm_remove_down: "Нажмите ▼ ещё раз, чтобы удалить",
+        set_input_heading: "Название входа над избранным", val_heading_hdmi: "HDMI", val_heading_label: "Метка", val_heading_cec: "CEC",
+        device_soundbar: "Саундбар", device_receiver: "AV-ресивер", device_amplifier: "Усилитель", device_projector: "Проектор", device_console: "Игровая консоль", device_set_top_box: "ТВ-приставка", device_monitor: "Монитор", device_disc_player: "Дисковый плеер", device_speaker: "Колонка", device_speakers: "Колонки", device_streamer: "Медиаплеер", device_satellite: "Спутниковый ресивер",
+        tv_icon_screen: "Экран ТВ", tv_icon_classic: "Классический ТВ", tv_icon_guide: "Телегид", tv_icon_play: "Воспроизведение ТВ",
+        tv_icon_help: "Выберите значок ТВ или восстановите метку ТВ. Значки HDMI останутся без изменений.",
+        hint_close_icons: "Скрыть",
+        hint_input_icon: "Выбрать значок", input_icon_help: "Выберите вид входов в Настройках лаунчера → Вид входов.", val_input_icon: "Только значок", val_input_icon_hdmi: "Значок + HDMI", val_input_icon_label: "Значок + метка", val_input_icon_cec: "Значок + CEC",
+        set_update: "Обновления", set_beta: "Тестовые сборки", val_on: "Вкл.", val_off: "Выкл.",
+        upd_idle: "Версия {version}", upd_checking: "Проверка обновлений…", upd_current: "Обновлений нет · версия {version}",
+        upd_available: "Доступна версия {version}", upd_downloading: "Загрузка {version}…",
+        upd_ready: "Версия {version} загружена и проверена", upd_installing: "Установка {version}… лаунчер перезапустится сам",
+        upd_done: "Обновлено. Нажмите HOME.", upd_err_check: "Не удалось подключиться к GitHub. Проверьте интернет-соединение.",
+        upd_err_download: "Ошибка загрузки.", upd_err_install: "Ошибка установки обновления; см. /tmp/rawin-launcher-update/install.log",
+        hint_check: "проверить обновления", hint_download: "скачать", hint_install: "установить",
+        set_title: "Название приложения над избранным", val_name_show: "Показывать", val_name_hide: "Скрывать",
+        add_favs_title: "Добавить в избранное", add_favs_sub: "Откройте «Приложения» и удерживайте OK на нужном приложении",
+        tv_settings: "Настройки ТВ",
+        stock_home: "Стандартный главный экран",
+        back_to_picture: "Вернуться к изображению",
+        launcher_settings: "Настройки лаунчера",
+        edit_sub: "← → переместить   ▼ удалить из избранного",
+        apps_title: "Приложения",
+        system_title: "Система",
+        opening: "Открытие…",
+        hint_open: "открыть", hint_hold_ok: "удерживать OK", hint_remove_fav: "удалить из избранного",
+        hint_add_fav: "добавить в избранное", hint_back: "Назад", hint_favourites: "избранное",
+        hint_done: "готово", hint_edit_favs: "изменить избранное", hint_change: "изменить", hint_system: "система",
+        err_store_unavailable: "На этом ТВ нельзя сохранить избранное — изменения пропадут после перезагрузки.",
+        err_save: "Не удалось сохранить избранное.",
+        removed_fav: "Удалено из избранного", added_fav: "Добавлено в избранное",
+        max_favs: "У вас уже {n} избранных — удалите одно на главном экране",
+        live_tv: "ТВ",
+        err_launch: "Не удалось открыть приложение. Попробуйте ещё раз.",
+        err_unavailable: "Приложение сейчас недоступно.",
+        err_slow: "Открытие занимает слишком много времени. Можно попробовать ещё раз.",
+        err_helper: "Помощник лаунчера не отвечает.",
+        set_language: "Язык", set_exit: "При удержании BACK", set_clock: "Часы",
+        set_theme: "Тема",
+        theme_default: "По умолчанию", theme_lime: "Лайм", theme_lagoon: "Лагуна",
+        theme_midnight: "Полночь", theme_terracotta: "Терракота",
+        theme_cherry: "Вишня", theme_cobalt: "Кобальт", theme_indigo: "Индиго",
+        val_system: "Системный язык ({lang})", val_last_input: "Последний вход",
+        val_show: "Показывать", val_hide: "Скрывать",
+        set_size: "Размер текста", val_size_normal: "Обычный", val_size_large: "Крупный", val_size_larger: "Очень крупный", set_motion: "Анимация",
+        set_sort: "Порядок приложений", val_sort_lg: "Как на ТВ", val_sort_az: "От А до Я", val_sort_used: "Сначала часто используемые",
+        set_tv: "Эфирное ТВ на главном экране",
+        set_hidden: "Скрытые приложения", val_hidden_hide: "Скрывать", val_hidden_show: "Показывать тусклыми", hidden_sub: "Скрыто",
+        hidden_app: "Скрыто из «Приложений»", unhidden_app: "Снова показано в «Приложениях»", hidden_input: "Скрыто с главного экрана", unhidden_input: "Снова показано на главном экране",
+        hint_hide: "скрыть", hint_unhide: "показать снова", key_red: "КРАСНАЯ", hint_choose: "выбрать", hint_back_target: "использовать при удержании BACK", exit_set: "При удержании BACK: {name}",
+        set_backup: "Резервная копия избранного и настроек", set_restore: "Восстановить из резервной копии", bak_none: "Резервной копии пока нет", bak_saved: "Копия от {date}", bak_done: "Копия создана", bak_restored: "Восстановлено из копии",
+        bak_err: "Не удалось записать резервную копию.", bak_err_read: "Не удалось прочитать резервную копию.", hint_backup: "создать копию", hint_restore: "восстановить",
+        grp_look: "Внешний вид", grp_home: "Главный ряд", grp_apps: "Приложения", grp_screen: "На экране", grp_backup: "Резервная копия", grp_updates: "Обновления",
+        set_hours: "Формат времени", val_hours_24: "24-часовой", val_hours_12: "12-часовой",
+        set_now_app: "Текущее приложение", set_weather: "Погода", set_place: "Город для погоды", set_units: "Единицы температуры", set_temperature: "Отображаемая температура", val_temperature_standard: "Обычная температура", val_temperature_apparent: "Ощущается как",
+        val_chip_on: "Показывать", val_chip_off: "Скрывать", val_units_auto: "Автоматически ({unit})", val_units_c: "Цельсий (°C)", val_units_f: "Фаренгейт (°F)",
+        place_auto: "{name} (автоматически)", place_unknown: "Пока неизвестно", place_noip: "ТВ не подключён к сети.", upd_notes: "Что нового",
+        place_scan: "Отсканируйте код камерой телефона и выберите город на открывшейся странице. Телефон и ТВ должны быть в одной сети.",
+        grp_about: "О программе", set_about: "О Homebar", about_scan: "Отсканируйте, чтобы угостить автора кофе",
+        about_text: "Я создаю бесплатные приложения и инструменты и делюсь ими на GitHub. Если вам нравятся мои проекты, вы можете поддержать меня, угостив кофе!",
+        set_hints: "Подсказки кнопок", set_timeout: "Тайм-аут Homebar", val_timeout_off: "Выкл.", val_timeout_seconds: "{seconds} сек.", key_yellow: "ЖЁЛТАЯ",
+        grp_bar: "Верхняя панель", set_hidden_inputs: "Скрытые входы", val_none_hidden: "Нет", set_sources: "Входы и ТВ", set_input_text: "Вид входов", val_input_label: "Только метка", val_input_hdmi: "Только HDMI", val_input_label_hdmi: "Метка, затем HDMI", val_input_hdmi_label: "HDMI, затем метка", val_input_cec: "Только CEC", val_input_cec_hdmi: "CEC, затем HDMI", val_input_hdmi_cec: "HDMI, затем CEC", set_input_overflow: "Длинные названия входов", val_input_ellipsis: "Многоточие", val_input_scroll: "Бегущая строка", preview: "Предпросмотр", set_home_shortcuts: "Ярлыки", set_topbar: "Элементы", hint_edit_inputs: "изменить входы", edit_inputs_sub: "← → переместить   ▼ удалить вход", removed_input: "Вход скрыт — включить его обратно можно в Настройках лаунчера", grp_shortcuts: "Ярлыки", set_close_apps: "Освободить память", set_home_apps: "Ярлык всех приложений", close_apps_title: "Освободить память", set_close_apps_mode: "Действие очистки памяти", val_close_apps: "Закрыть фоновые приложения", val_close_memory: "Открыть оптимизатор памяти LG", close_apps_done: "Фоновые приложения закрыты", close_apps_failed: "Не удалось закрыть приложения", hint_close: "закрыть", edit_shortcuts_sub: "← → переместить ярлык", edit_shortcuts_remove_sub: "← → переместить   ▼ удалить ярлык", hint_edit_shortcuts: "изменить ярлыки", hint_move: "переместить", hint_remove: "удалить", removed_shortcut: "Ярлык скрыт — включить его обратно можно в Настройках лаунчера", grp_support: "Помощь", set_restart_homebar: "Перезапустить Homebar", restart_sub: "Перезапустить процесс Homebar", hint_restart: "перезапустить", err_restart: "Не удалось перезапустить Homebar."
     }
 };
 // "pl-PL", "pl_PL" or "pl" → "pl" when supported, else "".
